@@ -25,6 +25,9 @@ struct MacTweaksView: View {
                     tint: .blue,
                     isOn: store.macToggle(\.floatGraftWindow)
                 )
+                if #available(macOS 27.3, *) {
+                    TransparencyIndicatorSettingsRow()
+                }
             }
 
             GraftMacAppearanceGroup()
@@ -95,5 +98,42 @@ struct MacTweaksView: View {
         }
         store.setMacSettings(settings)
         pendingFinderChange = nil
+    }
+}
+
+private struct TransparencyIndicatorSettingsRow: View {
+    private let settings = TransparencyIndicatorSettings()
+    @State private var isHidden: Bool?
+    @State private var errorMessage = ""
+    @State private var showsError = false
+
+    var body: some View {
+        GraftToggleRow(
+            title: "Hide Transparency Indicator",
+            detail: isHidden == nil
+                ? "macOS indicator settings are unavailable."
+                : "Hide the alert that appears when an app controls another app. Restart your Mac to apply changes.",
+            symbol: "eye.slash",
+            tint: .indigo,
+            isOn: Binding(get: { isHidden ?? false }, set: setHidden)
+        )
+        .disabled(isHidden == nil)
+        .onAppear { isHidden = try? settings.isHidden() }
+        .alert("Couldn’t change the Transparency Indicator", isPresented: $showsError) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(errorMessage)
+        }
+    }
+
+    private func setHidden(_ hidden: Bool) {
+        do {
+            try settings.setHidden(hidden)
+            isHidden = hidden
+        } catch {
+            isHidden = try? settings.isHidden()
+            errorMessage = error.localizedDescription
+            showsError = true
+        }
     }
 }
