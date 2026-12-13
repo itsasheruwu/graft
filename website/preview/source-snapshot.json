@@ -12,7 +12,7 @@
     "src/components/tweaks/scroll-to-top-settings.tsx": "0730c86b82e7e101a752a3aeb4db581fbcb110ad5a531e5537ac8a63a62c8b03",
     "src/components/tweaks/sound-booster-settings.tsx": "0ec9b4be967b4d970e04f91ddc06780c0abf56a155965f9be780d0b40acd32fa",
     "src/components/tweaks/theme-syncer-settings.tsx": "b2f850cbe3f6671cb4a336dfe1465f5dd101d5f1f18a1792148d47bd2ceb5889",
-    "src/components/tweaks/tweak-settings-list.tsx": "c6e0adefd3e2cfa16ae5173cb363a5f8805b49cb35e65b55a249b663583bfd40",
+    "src/components/tweaks/tweak-settings-list.tsx": "db95d8f718cfe25f3c8f36e8f4f2dda3b4ac3fe08a52909abcc360ead8b807fb",
     "src/components/tweaks/wikipedia-enhancements-settings.tsx": "ff2a60f8ee498bc4ddb1e300c93396f93dfebc6cfdfb3dca67bca05d392a4a19",
     "src/components/tweaks/x-quiet-feed-settings.tsx": "5e8ac3d436db7963ca5d1f9dab2ec684eacf55d1e1e185ae62a52c6e1ba00a31",
     "src/components/tweaks/youtube-auto-translate-settings.tsx": "b4800009b343a93df8d1eba196cc0fcc3ee6824f852e46ee35baa720c7ee44fc",

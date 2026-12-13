@@ -1,20 +1,19 @@
-const journal = document.querySelector("#journal");
+const watchPage = document.querySelector("#watch-page");
 const popup = document.querySelector("#graft-ui-preview");
 const flyout = document.querySelector("#popup-flyout");
 const pin = document.querySelector("#graft-pin");
-const sound = document.querySelector("#ridge-audio");
-const listen = document.querySelector("#listen-ridge");
+const sound = document.querySelector("#watch-video");
 let audioContext;
 let amplifier;
 let soundGain = 1;
 const detail = document.querySelector("#graft-detail-preview");
-const journalTab = document.querySelector("#journal-tab");
+const watchTab = document.querySelector("#watch-tab");
 const detailTab = document.querySelector("#detail-tab");
 const detailTabGroup = document.querySelector("#detail-tab-group");
 const address = document.querySelector("#tab-address");
 const hideElement = document.querySelector("#hide-demo-element");
 const status = document.querySelector("#demo-status");
-const demoDomain = "journal.example";
+const demoDomain = "www.youtube.com";
 let demoState = { sync: {}, local: {}, session: {} };
 const media = matchMedia("(prefers-color-scheme: dark)");
 
@@ -34,16 +33,17 @@ function renderScene() {
   const settings = demoState.sync;
   const syncDark =
     settings.themeSyncerEnabled !== false &&
+    settings.themeSyncerYoutubeEnabled !== false &&
     media.matches &&
     !blocked("themeSyncerBlockedDomains");
   const forceDark =
     settings.forceDarkModeEnabled && !blocked("forceDarkModeBlockedDomains");
-  journal.classList.toggle("is-dark", Boolean(syncDark || forceDark));
+  watchPage.classList.toggle("is-dark", Boolean(syncDark || forceDark));
   const hidden =
     demoState.local.elementSelectorRemovedElementsByDomain?.[demoDomain]
       ?.length > 0;
-  journal.classList.toggle("is-focused", Boolean(hidden));
-  journal.classList.toggle(
+  watchPage.classList.toggle("is-focused", Boolean(hidden));
+  watchPage.classList.toggle(
     "selector-active",
     Boolean(settings.elementSelectorEnabled),
   );
@@ -54,8 +54,7 @@ function renderScene() {
       : 1;
   soundGain = gain;
   if (amplifier) amplifier.gain.setTargetAtTime(gain, audioContext.currentTime, 0.025);
-  document.querySelector("#volume-output").textContent =
-    `${Math.round(gain * 100)}%`;
+  document.querySelector("#watch-mute").setAttribute("aria-description", `Sound gain: ${Math.round(gain * 100)}%`);
 }
 function applyPatch(area, patch, source) {
   for (const [key, value] of Object.entries(patch)) {
@@ -109,7 +108,10 @@ function setPopupOpen(open, focusPin = false) {
   else if (focusPin) pin.focus({ preventScroll: true });
 }
 
-pin.addEventListener("click", () => setPopupOpen(flyout.hidden, true));
+pin.addEventListener("click", (event) => {
+  flyout.toggleAttribute("data-pointer-open", flyout.hidden && event.detail > 0);
+  setPopupOpen(flyout.hidden, true);
+});
 document.addEventListener("pointerdown", (event) => {
   if (!flyout.hidden && !flyout.contains(event.target) && !pin.contains(event.target)) {
     setPopupOpen(false);
@@ -149,10 +151,10 @@ hideElement.addEventListener("click", () => {
           selectorPath: "#clutter",
           tagName: "aside",
           id: "clutter",
-          classes: ["field-sponsor"],
+          classes: ["watch-promotion"],
           textSnippet: "Pocket Field Press",
           removedAt: new Date().toISOString(),
-          sourceUrl: "https://journal.example/a-little-room-to-breathe",
+          sourceUrl: "https://www.youtube.com/watch?v=YE7VzlLtp-4",
         },
       ],
     },
@@ -163,8 +165,7 @@ hideElement.addEventListener("click", () => {
 document.querySelector("#reset-demo").addEventListener("click", () => {
   demoState = { sync: {}, local: {}, session: {} };
   setPopupOpen(false);
-  sound.pause();
-  sound.currentTime = 0;
+  watchPage.dispatchEvent(new Event("watch-reset"));
   closeDetail();
   popup.src = "preview/index.html";
   renderScene();
@@ -174,15 +175,15 @@ document.querySelector("#reset-demo").addEventListener("click", () => {
 function selectDetail(active) {
   setPopupOpen(false);
   detail.hidden = !active;
-  journal.hidden = active;
+  watchPage.hidden = active;
   pin.disabled = active;
-  journalTab.setAttribute("aria-pressed", String(!active));
+  watchTab.setAttribute("aria-pressed", String(!active));
   detailTab.setAttribute("aria-pressed", String(active));
   address.textContent = active ? detail.title : demoDomain;
   if (!active) {
     const path = document.createElement("span");
     path.className = "location-path";
-    path.textContent = "/a-little-room-to-breathe";
+    path.textContent = "/watch?v=YE7VzlLtp-4";
     address.append(path);
   }
 }
@@ -191,18 +192,15 @@ function closeDetail() {
   detailTabGroup.hidden = true;
   detail.removeAttribute("src");
 }
-journalTab.addEventListener("click", () => selectDetail(false));
+watchTab.addEventListener("click", () => selectDetail(false));
 detailTab.addEventListener("click", () => selectDetail(true));
 document.querySelector("#close-detail").addEventListener("click", () => {
   closeDetail();
-  journalTab.focus({ preventScroll: true });
+  watchTab.focus({ preventScroll: true });
 });
 
-listen.addEventListener("click", async () => {
-  if (!sound.paused) {
-    sound.pause();
-    return;
-  }
+// Connect once so Sound Booster changes the actual video soundtrack.
+sound.addEventListener("play", async () => {
   try {
     if (!audioContext) {
       audioContext = new AudioContext();
@@ -212,20 +210,10 @@ listen.addEventListener("click", async () => {
       amplifier.connect(audioContext.destination);
     }
     await audioContext.resume();
-    await sound.play();
   } catch {
-    status.textContent = "The soundscape could not play. Try again.";
+    status.textContent = "Audio amplification is unavailable in this browser.";
   }
 });
-function updateListenButton() {
-  const playing = !sound.paused;
-  listen.setAttribute("aria-label", playing ? "Pause ridge soundscape" : "Play ridge soundscape");
-  listen.querySelector(".listen-play").hidden = playing;
-  listen.querySelector(".listen-pause").hidden = !playing;
-}
-sound.addEventListener("play", updateListenButton);
-sound.addEventListener("pause", updateListenButton);
-sound.addEventListener("ended", updateListenButton);
 
 document.querySelector("#copy-code").addEventListener("click", async () => {
   const text = document.querySelector("#install-code").textContent;
@@ -250,8 +238,35 @@ const gardenScene = document.querySelector(".garden-scene");
 
 gardenSwitch.addEventListener("click", () => {
   const night = gardenSwitch.getAttribute("aria-pressed") !== "true";
+  document.body.classList.toggle("night", night);
   gardenSwitch.setAttribute("aria-pressed", String(night));
-  gardenScene.src = night ? "assets/garden-night.png" : "assets/garden.png";
+  gardenScene.src = night ? "assets/moonlight.webp" : "assets/meadow.webp";
+});
+
+const navToggle = document.querySelector(".nav-toggle");
+const siteNav = document.querySelector("#site-nav");
+
+function setMenuOpen(open) {
+  navToggle.setAttribute("aria-expanded", String(open));
+  siteNav.classList.toggle("is-open", open);
+}
+
+navToggle.addEventListener("click", () => {
+  const open = !siteNav.classList.contains("is-open");
+  setMenuOpen(open);
+  if (open) siteNav.querySelector("a").focus();
+});
+document.addEventListener("click", (event) => {
+  if (!navToggle.contains(event.target)) setMenuOpen(false);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && siteNav.classList.contains("is-open")) {
+    setMenuOpen(false);
+    navToggle.focus();
+  }
+});
+document.querySelector(".header").addEventListener("focusout", (event) => {
+  if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false);
 });
 
 function openLinkedTweak() {
