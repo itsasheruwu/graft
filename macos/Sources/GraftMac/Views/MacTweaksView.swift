@@ -115,7 +115,7 @@ private struct TransparencyIndicatorSettingsRow: View {
                 : "Hide the alert that appears when an app controls another app. Restart your Mac to apply changes.",
             symbol: "eye.slash",
             tint: .indigo,
-            isOn: Binding(get: { isHidden ?? false }, set: setHidden)
+            isOn: Binding(get: { isHidden ?? false }, set: { value in setHidden(value) })
         )
         .disabled(isHidden == nil)
         .onAppear { isHidden = try? settings.isHidden() }
