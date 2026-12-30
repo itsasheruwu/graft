@@ -4,9 +4,15 @@ Native C++20 / C++/WinRT / WinUI 3 desktop app. The Windows UI is built from nat
 
 ## Install
 
-[Download Graft for Windows x64](https://github.com/itsasheruwu/graft/releases/latest/download/Graft-Windows-x64.zip). Extract the entire ZIP to a permanent folder and open `Graft.exe`. Keep the updater, extension, and resources alongside it. The executables are unsigned. The updater verifies a signed update manifest.
+[Download Graft for Windows x64](https://github.com/itsasheruwu/graft/releases/latest/download/Graft-Setup-x64.exe). Run `Graft-Setup-x64.exe` to install for your Windows account. Setup includes both Microsoft runtimes and installs them if needed. Launch Graft from Start and uninstall through Settings → Apps → Installed apps.
+
+For a [portable copy](https://github.com/itsasheruwu/graft/releases/latest/download/Graft-Windows-x64.zip), extract the entire ZIP before opening `Graft.exe`. The executables are unsigned. The updater verifies a signed update manifest.
 
 Use Windows 11 x64 with the [Windows App Runtime 1.8 x64](https://learn.microsoft.com/windows/apps/windows-app-sdk/downloads) and [Visual C++ x64 Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe). Visual Studio is only needed to build from source.
+
+## Installer build
+
+After packaging a signed update, run `.\build-installer.ps1` in PowerShell 7 with Inno Setup 6 installed. Pass `-Compiler` to override the ISCC path. The script checks the update signature and Microsoft runtime signatures before building `dist\Graft-Setup-x64.exe`.
 
 ## Build and run
 

@@ -17,7 +17,7 @@
   The complete Graft project: Chrome extension, macOS and Windows apps, native messaging bridges, and website.
 </p>
 
-**[Download for Windows x64](https://github.com/itsasheruwu/graft/releases/latest/download/Graft-Windows-x64.zip)** · [Download for Mac](https://github.com/itsasheruwu/graft/releases/latest/download/Graft-Mac.zip) · [Download for Chrome](https://github.com/itsasheruwu/graft/releases/latest/download/Graft-Chrome.zip)
+**[Download for Windows x64](https://github.com/itsasheruwu/graft/releases/latest/download/Graft-Setup-x64.exe)** · [Download for Mac](https://github.com/itsasheruwu/graft/releases/latest/download/Graft-Mac.zip) · [Download for Chrome](https://github.com/itsasheruwu/graft/releases/latest/download/Graft-Chrome.zip)
 
 [Website & interactive preview](https://itsasheruwu.github.io/graft/) · [Downloads](https://github.com/itsasheruwu/graft/releases/latest) · [Browser setup](#install) · [Mac setup](macos/README.md)
 
@@ -32,7 +32,7 @@
 | Shared native core | Settings model and bridge protocol | [`GraftCore`](macos/Sources/GraftCore/) |
 | Website | GitHub Pages site and actual browser UI demo | [`website/`](website/) |
 
-On **Windows 11 x64**, extract the whole ZIP to a permanent folder and run `Graft.exe`. The extension is included. See [Windows setup and runtime requirements](windows/README.md#install).
+On **Windows 11 x64**, run `Graft-Setup-x64.exe`. Setup includes the extension and installs missing runtimes. A [portable ZIP](https://github.com/itsasheruwu/graft/releases/latest/download/Graft-Windows-x64.zip) is also available. See [Windows setup and runtime requirements](windows/README.md#install).
 
 GitHub Releases also provides the Mac app for Apple Silicon and a ZIP for Chrome's **Load unpacked** flow. The Mac app can install future releases automatically. See the [Mac setup notes](macos/README.md) for requirements and source builds.
 
