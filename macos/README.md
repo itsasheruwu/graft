@@ -2,6 +2,25 @@
 
 The native part of the Graft project: a SwiftUI app, menu bar companion, shared settings core, and Chrome native messaging host.
 
+## Discord Rich Presence
+
+Open **Mac Tweaks → Applications → Discord Rich Presence**. Sharing starts off.
+Try a Codex or Claude Code sample, or choose Live to preview local activity while
+sharing is off. Only the sharing switch enables Discord desktop IPC. No token
+is needed. Advanced accepts a public Application ID. Clear restores Graft’s ID.
+
+Graft checks local JSONL sessions under `~/.codex/sessions` and
+`~/.claude/projects` (or `CODEX_HOME` and `CLAUDE_CONFIG_DIR`) during Live
+preview or sharing. It reads recent file tails and follows new events. Session
+contents stay local. Discord gets the app label and icon, a generic phase
+(or “Working on a task”), and optionally a start time. Choose which app wins
+when both are busy. Completion, interruption, failure, three minutes without
+activity, disabling sharing, or quitting Graft clears the presence. A long
+silent tool can appear idle until the next event. Graft retries when Discord
+reopens. Discord’s own activity privacy settings also affect visibility.
+
+Preview icons come from [LobeHub](LOBEHUB-NOTICE.md).
+
 ## Requirements
 
 - macOS 15 or later

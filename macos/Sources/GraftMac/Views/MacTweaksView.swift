@@ -59,6 +59,7 @@ struct MacTweaksView: View {
             ) {
                 DMGInstallerSettingsRow()
                 CodexResetSettingsRow()
+                DiscordSettingsRow(service: store.discord)
                 DockAIUsageSettingsRow()
                 if store.spotifyIntegration.isSpotifyInstalled {
                     SpotifyWatcherSettingsRow()

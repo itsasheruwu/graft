@@ -13,10 +13,12 @@ final class GraftAppDelegate: NSObject, NSApplicationDelegate {
     var closedLid: ClosedLidSessionService?
     var stayAwakeCommands: StayAwakeCommandServer?
     var dockAIUsage: DockAIUsageService?
+    var discord: DiscordPresence?
     private var terminationSource: DispatchSourceSignal?
     func applicationWillTerminate(_ notification: Notification) {
         stayAwakeCommands?.stop()
         dockAIUsage?.stop()
+        discord?.stop()
         closedLid?.stop()
         keepAwake?.shutdown()
         audio?.shutdown()
@@ -52,6 +54,7 @@ struct GraftMacApp: App {
         _appDelegate.wrappedValue.keepAwake = store.keepAwake
         _appDelegate.wrappedValue.closedLid = store.closedLid
         _appDelegate.wrappedValue.dockAIUsage = store.dockAIUsage
+        _appDelegate.wrappedValue.discord = store.discord
         _appDelegate.wrappedValue.stayAwakeCommands = StayAwakeCommandServer(handler: { [weak store] command in
             store?.handleStayAwakeCommand(command) ?? .init(success: false, message: "Graft is closing.")
         })

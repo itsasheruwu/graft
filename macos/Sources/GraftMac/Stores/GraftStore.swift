@@ -20,6 +20,7 @@ final class GraftStore {
     let closedLid = ClosedLidSessionService()
     let activity: GraftActivityStore
     let codexResets: CodexResetService
+    let discord = DiscordPresence()
     let dockAIUsage = DockAIUsageService()
     let dmgInstaller: DMGInstallerService
     let notifications: GraftNotificationService
