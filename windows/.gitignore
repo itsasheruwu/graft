@@ -1,0 +1,10 @@
+/.reference/
+/.packages/
+/build/
+/build-*/
+/dist/
+/.vs/
+*.user
+*.suo
+*.log
+/.local-data/

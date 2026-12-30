@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Small fixes for Mac, Windows, and the web.</strong><br />
-  <sub>Browser customization, native Mac controls, and activity notifications.</sub>
+  <sub>Browser customization, native Mac and Windows controls, and activity notifications.</sub>
 </p>
 
 <p align="center">
@@ -14,8 +14,10 @@
 </p>
 
 <p align="center">
-  The complete Graft project: Chrome extension, macOS app, native messaging bridge, and website.
+  The complete Graft project: Chrome extension, macOS and Windows apps, native messaging bridges, and website.
 </p>
+
+**[Download for Windows x64](https://github.com/itsasheruwu/graft/releases/latest/download/Graft-Windows-x64.zip)** · [Download for Mac](https://github.com/itsasheruwu/graft/releases/latest/download/Graft-Mac.zip) · [Download for Chrome](https://github.com/itsasheruwu/graft/releases/latest/download/Graft-Chrome.zip)
 
 [Website & interactive preview](https://itsasheruwu.github.io/graft/) · [Downloads](https://github.com/itsasheruwu/graft/releases/latest) · [Browser setup](#install) · [Mac setup](macos/README.md)
 
@@ -24,12 +26,15 @@
 | Component | What it provides | Source |
 |---|---|---|
 | Chrome extension | Eleven browser tweaks, popup, full settings, and saved page edits | [`src/`](src/) |
+| Windows app | WinUI 3, taskbar usage meters, Caffeinate, Discord Rich Presence for Codex and Claude Code | [`windows/`](windows/) |
 | Mac app | SwiftUI window, menu bar, Mac controls, Roblox and Spotify activity | [`macos/`](macos/) |
 | Native messaging host | Settings exchange between Chrome and the Mac app | [`GraftNativeHost`](macos/Sources/GraftNativeHost/) |
 | Shared native core | Settings model and bridge protocol | [`GraftCore`](macos/Sources/GraftCore/) |
 | Website | GitHub Pages site and actual browser UI demo | [`website/`](website/) |
 
-GitHub Releases provides the Mac app for Apple Silicon and a ZIP for Chrome's **Load unpacked** flow. The Mac app can install future releases automatically. See the [Mac setup notes](macos/README.md) for requirements and source builds.
+On **Windows 11 x64**, extract the whole ZIP to a permanent folder and run `Graft.exe`. The extension is included. See [Windows setup and runtime requirements](windows/README.md#install).
+
+GitHub Releases also provides the Mac app for Apple Silicon and a ZIP for Chrome's **Load unpacked** flow. The Mac app can install future releases automatically. See the [Mac setup notes](macos/README.md) for requirements and source builds.
 
 ## Tweaks
 

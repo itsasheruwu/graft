@@ -3,18 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Graft — Browser & Mac tweaks</title>
+    <title>Graft — Browser, Mac &amp; Windows tweaks</title>
     <meta
       name="description"
-      content="Small fixes for Mac, Windows, and the web. An open-source toolkit for browser customization, Mac controls, and activity notifications."
+      content="Small fixes for Mac, Windows, and the web. An open-source toolkit for browser customization, Mac and Windows controls, and activity notifications."
     />
     <meta name="theme-color" content="#b0dbfb" />
     <link rel="canonical" href="https://itsasheruwu.github.io/graft/" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Graft — Browser & Mac tweaks" />
+    <meta property="og:title" content="Graft — Browser, Mac &amp; Windows tweaks" />
     <meta
       property="og:description"
-      content="Small fixes for Mac, Windows, and the web. An open-source toolkit for your browser and Mac."
+      content="Small fixes for Mac, Windows, and the web. An open-source toolkit for your browser, Mac, and Windows PC."
     />
     <meta property="og:url" content="https://itsasheruwu.github.io/graft/" />
     <meta
@@ -56,7 +56,7 @@
         <div class="wrap">
           <div class="intro-copy">
             <h1 id="intro-title">Small tweaks.<br><em>Better browsing.</em></h1>
-            <p>Hide distractions, sync dark mode, and boost quiet tabs with Graft, a free, open-source toolkit for Chrome and Mac.</p>
+            <p>Hide distractions, sync dark mode, and boost quiet tabs with Graft, a free, open-source toolkit for Chrome, Mac, and Windows.</p>
             <div class="intro-links">
               <a class="button" href="#install"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Get Graft</a>
               <a class="button play-link" href="#demo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l13 8-13 8Z" fill="currentColor"/></svg> Try the demo</a>
@@ -381,7 +381,7 @@
           <div>
             <h2>Get Graft</h2>
           </div>
-          <p>Choose the version for your browser or Mac.</p>
+          <p>Choose the version for Chrome, Mac, or Windows.</p>
         </div>
         <div class="download-grid">
           <article id="install-chrome">
@@ -396,6 +396,12 @@
             <a class="button" href="https://github.com/itsasheruwu/graft/releases/latest/download/Graft-Mac.zip">Download for Mac <span aria-hidden="true">↓</span></a>
             <small>ZIP · Apple Silicon · macOS 15 or later · Unnotarized</small>
           </article>
+          <article id="install-windows">
+            <h3>Graft for Windows</h3>
+            <p>Extract the whole ZIP to a permanent folder and run <strong>Graft.exe</strong>. Open <strong>Connection</strong> to set up the included Chrome or Edge extension.</p>
+            <a class="button" href="https://github.com/itsasheruwu/graft/releases/latest/download/Graft-Windows-x64.zip">Download for Windows <span aria-hidden="true">↓</span></a>
+            <small>ZIP · Windows 11 x64 · Unsigned</small>
+          </article>
         </div>
         <details class="source-build">
           <summary>Build from source <span class="plus">+</span></summary>
@@ -408,6 +414,7 @@ npm ci
 npm run build</code></pre>
           </div>
           <span id="copy-status" role="status"></span>
+          <a class="text-link" href="https://github.com/itsasheruwu/graft/tree/main/windows#install">Windows requirements and build instructions ↗</a><br />
           <a class="text-link" href="https://github.com/itsasheruwu/graft/tree/main/macos#build-and-run">Mac source and build instructions ↗</a>
         </details>
       </section>
@@ -430,6 +437,14 @@ npm run build</code></pre>
             available, or remove saved edits from the edited list. Element
             Selector's saved hides persist independently of its switch, so clear
             them from the edited list to show those elements again.
+          </p>
+        </details>
+        <details>
+          <summary>What do I need on Windows?<span class="plus">+</span></summary>
+          <p>
+            <a href="#install-windows">Graft for Windows</a> runs on Windows 11 x64.
+            If it won't open, check the <a href="https://github.com/itsasheruwu/graft/tree/main/windows#install">Windows App Runtime and Visual C++ requirements</a>.
+            Keep the extracted files together so the browser bridge and updater can run.
           </p>
         </details>
         <details>

@@ -1,0 +1,5 @@
+#pragma once
+namespace graft {
+inline constexpr wchar_t BundledExtensionId[] = L"gihnlcgaabdfijphdomipjlnofgpbbij";
+inline constexpr wchar_t BundledExtensionKey[] = L"MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAz49Ty8nHacfPB47N1hkiVpp0m5OHzBI+G4OZfwBafB+OinG26Ci+wf8Oiwmf4BdlH3EY77doQ0JSjvvvOK3FTOY5+oxtWSjPt0bWMUOtPlCbfXjsDn3nAbVgCS9eAyx6nChQmcgmGvks8AmJSS50fJ3/pfSYCHAQmwefF1gjnm6K/6XKk7Pbd5cIVZyNZYo0mChmAk85ZR/ROoMcwQyl5i31b5U7fzsrz3OsSw3dKf8YsZYNUh+YGkydLV+MKuM3399lSfxIxdtkUaz8GXOc85wjR0N7P7xtVswf0TNA3kzqEMm1vgIAWvhJl8eh8OZBP0kM8I/rIBpl7Er7LVqnlQIDAQAB";
+}
